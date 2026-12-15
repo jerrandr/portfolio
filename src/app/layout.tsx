@@ -4,11 +4,8 @@ import "@fontsource-variable/montserrat/wght-italic.css";
 import "@fontsource-variable/open-sans";
 import "@fontsource-variable/raleway";
 import "@fontsource-variable/nunito";
-import "@fontsource/advent-pro/400.css";
-import "@fontsource/varela/400.css";
-import "@fontsource/roboto/400.css";
 import "./globals.css";
-import { site } from "@/lib/content";
+import { site } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,

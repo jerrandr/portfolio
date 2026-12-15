@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { footerSocials, site } from "@/lib/content";
+import { site, socials } from "@/data/portfolio";
 
 export default function Footer() {
   return (
@@ -10,30 +9,32 @@ export default function Footer() {
           className="flex flex-col items-center transition-opacity hover:opacity-70"
           aria-label="Back to top"
         >
-          <Image
-            src="/assets/footer/arrow.svg"
-            alt=""
-            width={15}
-            height={15}
-            aria-hidden
-            className="-rotate-90"
-          />
+          <span aria-hidden="true" className="text-[20px] leading-none">↑</span>
           <span className="mt-[10px] font-montserrat text-[15px] font-bold tracking-[2.78px]">BACK TO TOP</span>
         </a>
 
         <ul className="mt-[43px] flex items-center gap-[28px] lg:mt-[44px]">
-          {footerSocials.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} aria-label={s.label} className="block transition-opacity hover:opacity-70">
-                <Image src={s.icon} alt="" width={s.w} height={s.h} />
+          {socials.map((social) => (
+            <li key={social.label}>
+              <a
+                href={social.href}
+                aria-label={social.label}
+                className="flex size-[40px] items-center justify-center bg-chip font-montserrat text-[12px] font-bold text-black transition-opacity hover:opacity-70"
+              >
+                {social.shortLabel}
               </a>
             </li>
           ))}
         </ul>
 
+        {site.cvUrl && (
+          <a href={site.cvUrl} download className="mt-5 text-sm underline underline-offset-4">
+            Download CV
+          </a>
+        )}
         <p className="mt-auto pb-[55px] font-nunito text-[18px] lg:pb-[69px]">
-          <span className="font-bold">{site.copyright.bold}</span>
-          <span className="font-normal">{site.copyright.regular}</span>
+          <span className="font-bold">© {site.copyright}</span>
+          <span className="font-normal">. All rights reserved.</span>
         </p>
       </div>
     </footer>

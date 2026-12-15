@@ -1,11 +1,9 @@
-import Image from "next/image";
-import { site, socials } from "@/lib/content";
+import { site, socials } from "@/data/portfolio";
 
 const pct = (n: number, d: number) => `${(n / d) * 100}%`;
-/** n design pixels of the 1920 frame */
+/** Scale design-space values with the desktop hero frame. */
 const u = (n: number) => `calc(var(--u) * ${n})`;
 
-/* Desktop frame is 1920 × 1022 */
 const W = 1920;
 const H = 1022;
 const box = (x: number, y: number, w: number, h: number) => ({
@@ -15,147 +13,128 @@ const box = (x: number, y: number, w: number, h: number) => ({
   height: pct(h, H),
 });
 
-const chips = [
-  { ...socials.mail, x: 271, icon: "/assets/social/mail.svg", iw: 37, ih: 36 },
-  { ...socials.github, x: 363, icon: "/assets/social/github.svg", iw: 35, ih: 34 },
-  { ...socials.linkedin, x: 455, icon: "/assets/social/linkedin.svg", iw: 38, ih: 38 },
-];
+const button =
+  "inline-flex items-center justify-center border-x-2 border-current px-4 py-2 font-montserrat text-[12px] font-bold tracking-[1px] text-black transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current lg:text-[14px]";
 
 export default function Hero() {
   return (
     <section aria-label="Introduction">
-      {/* ───────── Desktop ───────── */}
       <div className="hidden overflow-hidden bg-hero lg:block">
         <div className="relative mx-auto aspect-[1920/1022] w-full max-w-[1920px]">
-          {/* Black diagonal */}
           <div
             aria-hidden
-            className="absolute flex items-center justify-center"
-            style={box(752.77, -192, 2007.43, 1657.129)}
+            className="absolute bg-black"
+            style={{ ...box(900, -175, 1150, 1370), transform: "rotate(10deg)" }}
+          />
+
+          <a
+            href="#top"
+            aria-label="Back to top"
+            className="absolute flex items-center justify-center border-2 border-black font-montserrat text-[22px] font-bold text-black"
+            style={{ ...box(272, 72, 60, 50), fontSize: u(22) }}
           >
-            <div
-              className="relative flex-none"
-              style={{
-                width: pct(1802.297, 2007.43),
-                height: pct(1373.99, 1657.129),
-                transform: "rotate(9.67deg)",
-              }}
+            JR
+          </a>
+
+          <div className="absolute text-black" style={box(270, 286, 570, 450)}>
+            <p className="font-raleway font-bold leading-[normal]" style={{ fontSize: u(38) }}>
+              Hi, I&apos;m
+            </p>
+            <h1
+              id="hero-title"
+              className="mt-[12px] font-raleway font-bold leading-[1.05]"
+              style={{ fontSize: u(54) }}
             >
-              <Image src="/assets/hero/diagonal.svg" alt="" fill className="object-fill" />
+              {site.name}
+            </h1>
+            <p
+              className="mt-[14px] font-raleway font-extrabold leading-[normal] text-[#777]"
+              style={{ fontSize: u(23) }}
+            >
+              {site.role}
+            </p>
+            <p className="mt-[15px] max-w-[520px] font-open-sans leading-[1.5] text-[#333]" style={{ fontSize: u(16) }}>
+              {site.description}
+            </p>
+            <div className="mt-[24px] flex gap-6">
+              <a href="#portfolio" className={button}>VIEW PROJECTS</a>
+              <a href="#contact" className={button}>CONTACT ME</a>
+            </div>
+            <div className="mt-[23px] flex gap-3">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  aria-label={social.label}
+                  className="flex size-[40px] items-center justify-center bg-chip font-montserrat text-[13px] font-bold shadow-[0_4px_4px_0_#00000040] transition-transform hover:-translate-y-0.5"
+                >
+                  {social.shortLabel}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Portrait */}
-          <div className="absolute" style={box(860, 145, 783, 877)}>
-            <Image
-              src="/assets/hero/photo.png"
-              alt="Portrait of Tomasz Gajda"
-              fill
-              priority
-              sizes="(min-width: 1024px) 41vw, 0px"
-              className="object-cover"
-            />
-          </div>
-          <p
-            className="absolute text-justify font-roboto leading-[normal] text-black"
-            style={{ ...box(1191, 956, 136, 60), fontSize: u(15) }}
-          >
-            this is not my photo, but I dearly hope to get one just like this
-          </p>
-
-          {/* Logo */}
-          <a href="#top" aria-label="Back to top" className="absolute block" style={box(272, 72, 59.666, 50)}>
-            <Image src="/assets/brand/logo.svg" alt="" fill className="object-contain" priority />
-          </a>
-
-          {/* Copy */}
           <div
-            className="absolute flex items-end justify-center font-raleway font-bold leading-[normal] text-black"
-            style={{ ...box(256, 351, 171, 58), fontSize: u(40) }}
+            aria-hidden="true"
+            className="absolute flex flex-col justify-center border border-white/15 bg-[#1d1d1d] px-[5%] text-white shadow-[0_20px_60px_#00000040]"
+            style={box(1040, 180, 570, 660)}
           >
-            Hi, I am
+            <p className="font-montserrat text-[12px] font-bold tracking-[4px] text-[#999]" style={{ fontSize: u(14) }}>
+              ENGINEERING FOCUS
+            </p>
+            <div className="mt-[35px] space-y-[24px]">
+              {site.focusAreas.map((label, index) => (
+                <div key={label} className="flex items-center gap-5 border-b border-white/20 pb-5">
+                  <span className="font-montserrat text-[13px] text-[#999]" style={{ fontSize: u(15) }}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className="font-montserrat text-[15px] font-semibold tracking-[2px]" style={{ fontSize: u(18) }}>
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-[35px] font-open-sans text-[13px] text-[#aaa]" style={{ fontSize: u(15) }}>
+              {site.location} · Software development
+            </p>
           </div>
-          <h1
-            className="absolute text-center font-raleway font-bold leading-[normal] text-black"
-            style={{ ...box(271, 463, 532, 105), fontSize: u(80) }}
-          >
-            {site.name}
-          </h1>
-          <p
-            className="absolute text-center font-raleway font-extrabold leading-[normal] text-[#909090]"
-            style={{ ...box(271, 560, 426, 40), fontSize: u(25) }}
-          >
-            {site.role}
-          </p>
-
-          {/* Social chips */}
-          {chips.map((c) => (
-            <a
-              key={c.label}
-              href={c.href}
-              aria-label={c.label}
-              className="absolute flex items-center justify-center bg-chip shadow-[0_4px_4px_0_#00000040] transition-transform hover:-translate-y-0.5"
-              style={box(c.x, 726, 61, 56)}
-            >
-              <Image
-                src={c.icon}
-                alt=""
-                width={c.iw}
-                height={c.ih}
-                style={{ width: u(c.iw), height: u(c.ih) }}
-              />
-            </a>
-          ))}
         </div>
       </div>
 
-      {/* ───────── Mobile (375 × 771 frame) ───────── */}
       <div className="bg-black lg:hidden">
-        <div className="relative mx-auto aspect-[375/771] w-full max-w-[520px] overflow-hidden bg-black">
-          {/* grey wedge behind the portrait */}
+        <div className="relative mx-auto aspect-[375/771] w-full max-w-[520px] overflow-hidden bg-black px-[9.87%] pt-[19%] text-white">
           <div
-            aria-hidden
-            className="absolute inset-0 bg-hero"
-            style={{ clipPath: "polygon(0 80.2%, 100% 70.1%, 100% 100%, 0 100%)" }}
-          />
-          <div className="absolute" style={{ top: "9.73%", right: "-60.27%", bottom: 0, left: "-5.87%" }}>
-            <Image
-              src="/assets/hero/photo.png"
-              alt="Portrait of Tomasz Gajda"
-              fill
-              priority
-              sizes="(max-width: 1023px) 160vw, 0px"
-              className="object-cover"
-            />
-          </div>
-          {/* translucent wedge over the portrait */}
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[#0000008f]"
-            style={{ clipPath: "polygon(0 80.2%, 100% 70.1%, 100% 100%, 0 100%)" }}
-          />
-
-          <div className="absolute flex flex-col text-white" style={{ left: "9.87%", top: "84.05%" }}>
-            <span className="font-raleway text-[20px] font-bold leading-[normal]">Hi, I am</span>
-            <h1 className="font-raleway text-[35px] font-bold leading-[normal]">{site.name}</h1>
-            <p className="font-raleway text-[12px] font-extrabold leading-[normal]">{site.role}</p>
+            aria-hidden="true"
+            className="absolute right-[-18%] top-[13%] h-[43%] w-[100%] border border-white/15 bg-[#1d1d1d] p-[7%] shadow-2xl"
+            style={{ transform: "rotate(-7deg)" }}
+          >
+            <div className="space-y-5" style={{ transform: "rotate(7deg)" }}>
+              <p className="font-montserrat text-[10px] font-bold tracking-[3px] text-[#999]">ENGINEERING FOCUS</p>
+              {site.focusAreas.map((area, index) => (
+                <p key={area} className={`${index < site.focusAreas.length - 1 ? "border-b border-white/20 pb-3" : ""} font-montserrat text-[12px] font-semibold tracking-[1.5px]`}>
+                  {area.toUpperCase()}
+                </p>
+              ))}
+            </div>
           </div>
 
-          {[
-            { ...socials.mail, icon: "/assets/social/m-mail.svg", left: "84.8%", top: "76.78%", w: 26, h: 25 },
-            { ...socials.github, icon: "/assets/social/m-github.svg", left: "84.53%", top: "83.79%", w: 26, h: 25 },
-            { ...socials.linkedin, icon: "/assets/social/m-linkedin.svg", left: "84.8%", top: "90.79%", w: 25, h: 25 },
-          ].map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              aria-label={s.label}
-              className="absolute block"
-              style={{ left: s.left, top: s.top }}
-            >
-              <Image src={s.icon} alt="" width={s.w} height={s.h} />
-            </a>
-          ))}
+          <div className="absolute inset-x-0 bottom-0 h-[34%] bg-hero" style={{ clipPath: "polygon(0 16%, 100% 0, 100% 100%, 0 100%)" }} />
+          <div className="absolute bottom-[5%] left-[9.87%] right-[8%] text-black">
+            <span className="font-raleway text-[18px] font-bold leading-[normal]">Hi, I&apos;m</span>
+            <h1 id="hero-title-mobile" className="font-raleway text-[clamp(22px,7vw,32px)] font-bold leading-[1.05]">
+              {site.name}
+            </h1>
+            <p className="mt-1 font-raleway text-[11px] font-extrabold leading-[normal] text-[#666]">{site.role}</p>
+            <div className="mt-3 flex gap-4">
+              <a href="#portfolio" className="border-x-2 border-black px-2 py-1 font-montserrat text-[10px] font-bold tracking-[.5px]">PROJECTS</a>
+              <a href="#contact" className="border-x-2 border-black px-2 py-1 font-montserrat text-[10px] font-bold tracking-[.5px]">CONTACT</a>
+            </div>
+            <div className="mt-3 flex gap-2">
+              {socials.map((social) => (
+                <a key={social.label} href={social.href} aria-label={social.label} className="flex size-[26px] items-center justify-center bg-chip font-montserrat text-[9px] font-bold">
+                  {social.shortLabel}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

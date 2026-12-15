@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { nav, navCta } from "@/lib/content";
+import { nav, navCta } from "@/data/portfolio";
 
 function subscribe(cb: () => void) {
   window.addEventListener("scroll", cb, { passive: true });
@@ -61,16 +60,10 @@ export default function Header() {
       {/* ───────── Mobile ───────── */}
       <div className="lg:hidden">
         <div className={`relative h-[57px] ${open ? "border-b border-white" : ""}`}>
-          <Image
-            src={open ? "/assets/mobile/menu-bar.svg" : "/assets/mobile/nav-bar.svg"}
-            alt=""
-            fill
-            priority
-            aria-hidden
-            className="object-fill"
-          />
           <a href="#top" aria-label="Back to top" onClick={close} className="absolute left-[10.4%] top-[11px]">
-            <Image src="/assets/brand/logo-mobile.svg" alt="" width={42} height={35} priority />
+            <span className="flex size-[35px] items-center justify-center border border-white font-montserrat text-[14px] font-bold text-white">
+              JR
+            </span>
           </a>
           <button
             type="button"
@@ -80,11 +73,11 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             className="absolute right-[7%] top-[6px] flex size-[45px] items-center justify-center"
           >
-            {open ? (
-              <Image src="/assets/mobile/close.svg" alt="" width={26} height={26} />
-            ) : (
-              <Image src="/assets/mobile/hamburger.svg" alt="" width={31} height={18} />
-            )}
+            <span aria-hidden="true" className="flex w-[24px] flex-col gap-[5px]">
+              <span className={`h-[2px] bg-white transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+              <span className={`h-[2px] bg-white transition-opacity ${open ? "opacity-0" : ""}`} />
+              <span className={`h-[2px] bg-white transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+            </span>
           </button>
         </div>
 
@@ -92,22 +85,20 @@ export default function Header() {
           <ul id="mobile-menu" className="relative">
             {nav.map((item) => (
               <li key={item.href} className="relative h-[57px]">
-                <Image src="/assets/mobile/menu-row.svg" alt="" fill aria-hidden className="object-fill" />
                 <a
                   href={item.href}
                   onClick={close}
-                  className="relative flex h-full items-center justify-center font-montserrat text-[12px] font-semibold text-white"
+                  className="relative flex h-full items-center justify-center border-t border-white/15 bg-nav font-montserrat text-[12px] font-semibold text-white"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
             <li className="relative h-[57px]">
-              <Image src="/assets/mobile/menu-row-contact.svg" alt="" fill aria-hidden className="object-fill" />
               <a
                 href={navCta.href}
                 onClick={close}
-                className="relative flex h-full items-center justify-center font-montserrat text-[12px] font-semibold text-black"
+                className="relative flex h-full items-center justify-center border-t border-white/15 bg-white font-montserrat text-[12px] font-semibold text-black"
               >
                 {navCta.label}
               </a>

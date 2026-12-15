@@ -1,9 +1,6 @@
 import type { ComponentProps } from "react";
 
-/**
- * The "| LABEL |" button used across the design: text between two vertical bars.
- * Bars use `currentColor`, so set the colour with a text-* class.
- */
+/** Text link with the portfolio's distinctive vertical-bar treatment. */
 export default function BracketLink({ className = "", children, ...props }: ComponentProps<"a">) {
   return (
     <a

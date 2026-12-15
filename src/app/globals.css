@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/*
-  Design tokens taken from the Figma file.
-  --u is "one design pixel" of the 1920px desktop frame. It scales the hero
-  composition down on small desktops and is capped at 1px on very wide screens.
-*/
 :root {
   --u: min(100vw / 1920, 1px);
 }
@@ -14,9 +9,6 @@
   --font-open-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-raleway: "Raleway Variable", "Raleway", ui-sans-serif, system-ui, sans-serif;
   --font-nunito: "Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif;
-  --font-advent: "Advent Pro", ui-sans-serif, system-ui, sans-serif;
-  --font-varela: "Varela", ui-sans-serif, system-ui, sans-serif;
-  --font-roboto: "Roboto", ui-sans-serif, system-ui, sans-serif;
 
   --color-nav: #0b0b0b;
   --color-ink: #1a1a1a;

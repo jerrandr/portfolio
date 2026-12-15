@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import SectionHeader from "./SectionHeader";
 import Separator from "./Separator";
-import { contactIntro } from "@/lib/content";
+import { contactIntro, site, socials } from "@/data/portfolio";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -54,6 +54,29 @@ export default function Contact() {
           {contactIntro}
         </p>
 
+        <a
+          href={`mailto:${site.email}`}
+          className="mt-7 border-x-[3px] border-black px-5 py-3 font-montserrat text-[13px] font-bold tracking-[1px] text-black transition-opacity hover:opacity-70 lg:text-[15px]"
+        >
+          {site.email}
+        </a>
+        <ul className="mt-5 flex gap-7">
+          {socials
+            .filter((social) => social.label !== "Email")
+            .map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-montserrat text-[12px] font-bold tracking-[1px] text-black underline underline-offset-4 transition-opacity hover:opacity-70"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))}
+        </ul>
+
         <Separator className="mt-[16px] lg:mt-[8px]" />
 
         <form
@@ -90,7 +113,7 @@ export default function Contact() {
               {status === "error" &&
                 (ENDPOINT
                   ? "Something went wrong. Please try again."
-                  : "The form isn't connected yet. Set NEXT_PUBLIC_FORM_ENDPOINT.")}
+                  : "The form is not connected yet. Please email me directly.")}
             </p>
           </div>
         </form>
