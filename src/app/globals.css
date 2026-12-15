@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+  Design tokens taken from the Figma file.
+  --u is "one design pixel" of the 1920px desktop frame. It scales the hero
+  composition down on small desktops and is capped at 1px on very wide screens.
+*/
+:root {
+  --u: min(100vw / 1920, 1px);
+}
+
+@theme inline {
+  --font-montserrat: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-open-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-raleway: "Raleway Variable", "Raleway", ui-sans-serif, system-ui, sans-serif;
+  --font-nunito: "Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-advent: "Advent Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-varela: "Varela", ui-sans-serif, system-ui, sans-serif;
+  --font-roboto: "Roboto", ui-sans-serif, system-ui, sans-serif;
+
+  --color-nav: #0b0b0b;
+  --color-ink: #1a1a1a;
+  --color-itb: #1d1d1d;
+  --color-hero: #d7d7d7;
+  --color-chip: #c4c4c4;
+  --color-muted: #7c7c7c;
+  --color-placeholder: #8b8b8b;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 66px;
+  background: #1a1a1a;
+}
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: var(--font-open-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
