@@ -1,44 +1,46 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
 import SectionHeader from "./SectionHeader";
 import Separator from "./Separator";
-import { contactIntro, site, socials } from "@/data/portfolio";
+import { contactIntro, site } from "@/data/portfolio";
 
-type Status = "idle" | "sending" | "sent" | "error";
-
-/** Set NEXT_PUBLIC_FORM_ENDPOINT to your Formspree URL, e.g. https://formspree.io/f/xxxxxxxx */
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
-
-const field =
-  "block w-full bg-transparent pl-[13px] pr-3 font-montserrat text-[12px] font-bold tracking-[0.48px] text-black outline-none placeholder:text-placeholder focus-visible:bg-black/5 lg:pl-[14px] lg:text-[14px] lg:tracking-[0.56px]";
-const wrap = "relative w-full border-b-[5px] border-l-[5px] border-solid border-black";
+const contacts = [
+  {
+    label: "LinkedIn",
+    detail: "Connect professionally",
+    href: "https://www.linkedin.com/in/jerryrandry",
+    icon: "in",
+    external: true,
+  },
+  {
+    label: "Gmail",
+    detail: site.email,
+    href: `mailto:${site.email}`,
+    icon: "@",
+    external: false,
+  },
+  {
+    label: "GitHub",
+    detail: "Explore my projects",
+    href: "https://github.com/jerrandr",
+    icon: "GH",
+    external: true,
+  },
+  {
+    label: "WhatsApp",
+    detail: "+261330401407",
+    href: "https://wa.me/261330401407",
+    icon: "WA",
+    external: true,
+  },
+  {
+    label: "Phone",
+    detail: "+261 34 98 030 51",
+    href: "tel:+261349803051",
+    icon: "☎",
+    external: false,
+  },
+];
 
 export default function Contact() {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (!ENDPOINT) {
-      setStatus("error");
-      return;
-    }
-    const form = e.currentTarget;
-    setStatus("sending");
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  }
-
   return (
     <section
       id="contact"
@@ -54,69 +56,35 @@ export default function Contact() {
           {contactIntro}
         </p>
 
-        <a
-          href={`mailto:${site.email}`}
-          className="mt-7 border-x-[3px] border-black px-5 py-3 font-montserrat text-[13px] font-bold tracking-[1px] text-black transition-opacity hover:opacity-70 lg:text-[15px]"
-        >
-          {site.email}
-        </a>
-        <ul className="mt-5 flex gap-7">
-          {socials
-            .filter((social) => social.label !== "Email")
-            .map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-montserrat text-[12px] font-bold tracking-[1px] text-black underline underline-offset-4 transition-opacity hover:opacity-70"
+        <Separator className="mt-[32px] lg:mt-[42px]" />
+
+        <ul className="mt-[38px] grid w-full max-w-[1120px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-[56px] lg:grid-cols-3 lg:gap-6">
+          {contacts.map((contact) => (
+            <li key={contact.label}>
+              <a
+                href={contact.href}
+                target={contact.external ? "_blank" : undefined}
+                rel={contact.external ? "noreferrer" : undefined}
+                className="group flex min-h-[132px] w-full items-center gap-5 border border-[#d6d6d6] bg-white p-5 text-black shadow-[0_6px_18px_#00000012] transition duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[0_12px_28px_#00000020] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:p-6 lg:min-h-[152px] lg:gap-6 lg:p-7"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex size-[52px] shrink-0 items-center justify-center border-2 border-black bg-chip font-montserrat text-[17px] font-bold lg:size-[60px] lg:text-[19px]"
                 >
-                  {social.label}
-                </a>
-              </li>
-            ))}
+                  {contact.icon}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-montserrat text-[18px] font-bold tracking-[1px] sm:text-[19px] lg:text-[21px]">
+                    {contact.label}
+                  </span>
+                  <span className="mt-2 block break-all font-open-sans text-[13px] leading-snug text-[#555] sm:text-[14px]">
+                    {contact.detail}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
         </ul>
-
-        <Separator className="mt-[16px] lg:mt-[8px]" />
-
-        <form
-          onSubmit={onSubmit}
-          className="mt-[65px] flex w-full max-w-[243px] flex-col gap-[48px] lg:mt-[122px] lg:max-w-[609px]"
-        >
-          <div className={`${wrap} h-[48px]`}>
-            <label htmlFor="name" className="sr-only">Name</label>
-            <input id="name" name="name" required autoComplete="name" placeholder="ENTER YOUR NAME*" className={`${field} h-[43px] lg:h-[48px]`} />
-          </div>
-          <div className={`${wrap} h-[48px]`}>
-            <label htmlFor="email" className="sr-only">Email</label>
-            <input id="email" name="email" type="email" required autoComplete="email" placeholder="ENTER YOUR EMAIL*" className={`${field} h-[43px] lg:h-[48px]`} />
-          </div>
-          <div className={`${wrap} h-[48px]`}>
-            <label htmlFor="phone" className="sr-only">Phone number</label>
-            <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="PHONE NUMBER" className={`${field} h-[43px] lg:h-[48px]`} />
-          </div>
-          <div className={`${wrap} h-[170px] lg:h-[189px]`}>
-            <label htmlFor="message" className="sr-only">Your message</label>
-            <textarea id="message" name="message" required placeholder="YOUR MESSAGE*" className={`${field} h-full resize-none py-[14px]`} />
-          </div>
-
-          <div className="mt-[5px] flex flex-col items-center gap-4 lg:mt-[9px]">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="inline-flex h-[40px] w-[141px] items-center justify-center border-x-[3px] border-solid border-black text-center font-montserrat text-[13px] font-bold tracking-[1.3px] text-black transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black disabled:opacity-60 lg:h-[45px] lg:w-[197px] lg:text-[16px] lg:tracking-[1.6px]"
-            >
-              {status === "sending" ? "SENDING…" : "SUBMIT"}
-            </button>
-            <p role="status" aria-live="polite" className="min-h-[20px] text-center font-open-sans text-[14px] text-black">
-              {status === "sent" && "Thanks! Your message has been sent."}
-              {status === "error" &&
-                (ENDPOINT
-                  ? "Something went wrong. Please try again."
-                  : "The form is not connected yet. Please email me directly.")}
-            </p>
-          </div>
-        </form>
       </div>
     </section>
   );

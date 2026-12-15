@@ -1,3 +1,5 @@
+import Image from "next/image";
+import profilePhoto from "../../JerryImage.jpg";
 import BracketLink from "./BracketLink";
 import SectionHeader from "./SectionHeader";
 import Separator from "./Separator";
@@ -33,12 +35,23 @@ export default function About() {
           ABOUT ME
         </SectionHeader>
 
-        <div className="mt-[38px] w-full max-w-[265px] space-y-4 text-justify font-open-sans text-[12px] font-light leading-[normal] text-black lg:mt-[71px] lg:max-w-[763px] lg:space-y-0 lg:text-center lg:text-[15px] lg:font-normal lg:leading-[1.387] lg:text-[#050505]">
-          {about.paragraphs.map((p) => (
-            <p key={p.slice(0, 12)} className="lg:inline">
-              {p}{" "}
-            </p>
-          ))}
+        <div className="mt-[38px] flex w-full max-w-[1080px] flex-col items-center gap-6 lg:mt-[71px] lg:flex-row lg:gap-[67px]">
+          <div className="relative aspect-[4/5] w-[168px] shrink-0 overflow-hidden border-4 border-chip shadow-[0_0_20px_rgba(196,196,196,0.45)] lg:w-[220px]">
+            <Image
+              src={profilePhoto}
+              alt="Portrait of Jerry"
+              fill
+              sizes="(min-width: 1024px) 220px, 168px"
+              className="object-cover"
+            />
+          </div>
+          <div className="w-full max-w-[265px] space-y-4 text-justify font-open-sans text-[12px] font-light leading-[normal] text-black lg:max-w-[763px] lg:space-y-0 lg:text-center lg:text-[15px] lg:font-normal lg:leading-[1.387] lg:text-[#050505]">
+            {about.paragraphs.map((p) => (
+              <p key={p.slice(0, 12)} className="lg:inline">
+                {p}{" "}
+              </p>
+            ))}
+          </div>
         </div>
 
         <BracketLink
