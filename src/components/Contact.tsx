@@ -45,7 +45,7 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="bg-white bg-[radial-gradient(closest-side,rgba(26,21,21,0),rgba(0,0,0,0.16))]"
+      className="bg-white bg-[radial-gradient(closest-side,rgba(15,61,76,0),rgba(15,61,76,0.16))]"
     >
       <div className="mx-auto flex max-w-[1920px] flex-col items-center px-6 pb-[60px] pt-[62px] lg:pb-[68px] lg:pt-[142px]">
         <SectionHeader id="contact-title" className="w-[156px] lg:w-[367px]">
@@ -65,7 +65,7 @@ export default function Contact() {
                 href={contact.href}
                 target={contact.external ? "_blank" : undefined}
                 rel={contact.external ? "noreferrer" : undefined}
-                className="group flex min-h-[132px] w-full items-center gap-5 border border-[#d6d6d6] bg-white p-5 text-black shadow-[0_6px_18px_#00000012] transition duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[0_12px_28px_#00000020] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:p-6 lg:min-h-[152px] lg:gap-6 lg:p-7"
+                className="group flex min-h-[132px] w-full items-center gap-5 border border-[#9fcfc4] bg-white p-5 text-black shadow-[0_6px_18px_#0a2c381a] transition duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[0_12px_28px_#0a2c3820] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:p-6 lg:min-h-[152px] lg:gap-6 lg:p-7"
               >
                 <span
                   aria-hidden="true"
@@ -77,7 +77,7 @@ export default function Contact() {
                   <span className="block font-montserrat text-[18px] font-bold tracking-[1px] sm:text-[19px] lg:text-[21px]">
                     {contact.label}
                   </span>
-                  <span className="mt-2 block break-all font-open-sans text-[13px] leading-snug text-[#555] sm:text-[14px]">
+                  <span className="mt-2 block break-all font-open-sans text-[13px] leading-snug text-[#2b5560] sm:text-[14px]">
                     {contact.detail}
                   </span>
                 </span>

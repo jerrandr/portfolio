@@ -10,24 +10,27 @@
   --font-raleway: "Raleway Variable", "Raleway", ui-sans-serif, system-ui, sans-serif;
   --font-nunito: "Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif;
 
-  --color-nav: #0b0b0b;
-  --color-ink: #1a1a1a;
-  --color-itb: #1d1d1d;
-  --color-hero: #d7d7d7;
-  --color-chip: #c4c4c4;
-  --color-muted: #7c7c7c;
-  --color-placeholder: #8b8b8b;
+  --color-black: #0f3d4c;
+  --color-white: #ecf8f4;
+  --color-coral: #ff7a59;
+  --color-nav: #0a2c38;
+  --color-ink: #0f3d4c;
+  --color-itb: #5b2a57;
+  --color-hero: #bfe3d9;
+  --color-chip: #ffc857;
+  --color-muted: #8fc7bd;
+  --color-placeholder: #5f8f94;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 66px;
-  background: #1a1a1a;
+  background: #0f3d4c;
 }
 
 body {
-  background: #fff;
-  color: #000;
+  background: #ecf8f4;
+  color: #0f3d4c;
   font-family: var(--font-open-sans);
   -webkit-font-smoothing: antialiased;
 }

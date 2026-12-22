@@ -48,12 +48,12 @@ export default function Hero() {
               {site.name}
             </h1>
             <p
-              className="mt-[14px] font-raleway font-extrabold leading-[normal] text-[#777]"
+              className="mt-[14px] font-raleway font-extrabold leading-[normal] text-[#2b6470]"
               style={{ fontSize: u(23) }}
             >
               {site.role}
             </p>
-            <p className="mt-[15px] max-w-[520px] font-open-sans leading-[1.5] text-[#333]" style={{ fontSize: u(16) }}>
+            <p className="mt-[15px] max-w-[520px] font-open-sans leading-[1.5] text-[#163f4b]" style={{ fontSize: u(16) }}>
               {site.description}
             </p>
             <div className="mt-[24px] flex gap-6">
@@ -66,7 +66,7 @@ export default function Hero() {
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="flex size-[40px] items-center justify-center bg-chip font-montserrat text-[13px] font-bold shadow-[0_4px_4px_0_#00000040] transition-transform hover:-translate-y-0.5"
+                  className="flex size-[40px] items-center justify-center bg-chip font-montserrat text-[13px] font-bold shadow-[0_4px_4px_0_#0a2c3840] transition-transform hover:-translate-y-0.5"
                 >
                   {social.shortLabel}
                 </a>
@@ -76,23 +76,23 @@ export default function Hero() {
 
           <div
             aria-hidden="true"
-            className="absolute flex flex-col justify-center border border-white/15 bg-[#1d1d1d] px-[5%] text-white shadow-[0_20px_60px_#00000040]"
+            className="absolute flex flex-col justify-center border border-white/15 bg-[#14505f] px-[5%] text-white shadow-[0_20px_60px_#0a2c3840]"
             style={box(1040, 180, 570, 660)}
           >
-            <p className="font-montserrat text-[12px] font-bold tracking-[4px] text-[#999]" style={{ fontSize: u(14) }}>
+            <p className="font-montserrat text-[12px] font-bold tracking-[4px] text-[#8fc7bd]" style={{ fontSize: u(14) }}>
               ENGINEERING FOCUS
             </p>
             <div className="mt-[35px] space-y-[24px]">
               {site.focusAreas.map((label, index) => (
                 <div key={label} className="flex items-center gap-5 border-b border-white/20 pb-5">
-                  <span className="font-montserrat text-[13px] text-[#999]" style={{ fontSize: u(15) }}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className="font-montserrat text-[13px] text-[#8fc7bd]" style={{ fontSize: u(15) }}>{String(index + 1).padStart(2, "0")}</span>
                   <span className="font-montserrat text-[15px] font-semibold tracking-[2px]" style={{ fontSize: u(18) }}>
                     {label}
                   </span>
                 </div>
               ))}
             </div>
-            <p className="mt-[35px] font-open-sans text-[13px] text-[#aaa]" style={{ fontSize: u(15) }}>
+            <p className="mt-[35px] font-open-sans text-[13px] text-[#a9d3cc]" style={{ fontSize: u(15) }}>
               {site.location} · Software development
             </p>
           </div>
@@ -103,11 +103,11 @@ export default function Hero() {
         <div className="relative mx-auto aspect-[375/771] w-full max-w-[520px] overflow-hidden bg-black px-[9.87%] pt-[19%] text-white">
           <div
             aria-hidden="true"
-            className="absolute right-[-18%] top-[13%] h-[43%] w-[100%] border border-white/15 bg-[#1d1d1d] p-[7%] shadow-2xl"
+            className="absolute right-[-18%] top-[13%] h-[43%] w-[100%] border border-white/15 bg-[#14505f] p-[7%] shadow-2xl"
             style={{ transform: "rotate(-7deg)" }}
           >
             <div className="space-y-5" style={{ transform: "rotate(7deg)" }}>
-              <p className="font-montserrat text-[10px] font-bold tracking-[3px] text-[#999]">ENGINEERING FOCUS</p>
+              <p className="font-montserrat text-[10px] font-bold tracking-[3px] text-[#8fc7bd]">ENGINEERING FOCUS</p>
               {site.focusAreas.map((area, index) => (
                 <p key={area} className={`${index < site.focusAreas.length - 1 ? "border-b border-white/20 pb-3" : ""} font-montserrat text-[12px] font-semibold tracking-[1.5px]`}>
                   {area.toUpperCase()}
@@ -122,7 +122,7 @@ export default function Hero() {
             <h1 id="hero-title-mobile" className="font-raleway text-[clamp(22px,7vw,32px)] font-bold leading-[1.05]">
               {site.name}
             </h1>
-            <p className="mt-1 font-raleway text-[11px] font-extrabold leading-[normal] text-[#666]">{site.role}</p>
+            <p className="mt-1 font-raleway text-[11px] font-extrabold leading-[normal] text-[#285c68]">{site.role}</p>
             <div className="mt-3 flex gap-4">
               <a href="#portfolio" className="border-x-2 border-black px-2 py-1 font-montserrat text-[10px] font-bold tracking-[.5px]">PROJECTS</a>
               <a href="#contact" className="border-x-2 border-black px-2 py-1 font-montserrat text-[10px] font-bold tracking-[.5px]">CONTACT</a>

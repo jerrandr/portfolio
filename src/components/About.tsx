@@ -9,7 +9,7 @@ function Service({ s }: { s: (typeof services)[number] }) {
   return (
     <article className="relative">
       <div className="flex items-center gap-5">
-        <span aria-hidden="true" className="flex size-[52px] shrink-0 items-center justify-center bg-[#e5e5e5] font-montserrat text-[14px] font-bold text-black lg:size-[64px]">
+        <span aria-hidden="true" className="flex size-[52px] shrink-0 items-center justify-center bg-[#ffc857] font-montserrat text-[14px] font-bold text-black lg:size-[64px]">
           {s.glyph}
         </span>
         <h3 className="font-montserrat text-[17px] font-bold tracking-[2px] text-black lg:text-[20px] lg:tracking-[3px]">
@@ -28,7 +28,7 @@ export default function About() {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="bg-white bg-[radial-gradient(closest-side,rgba(26,21,21,0),rgba(1,1,1,0.16))]"
+      className="bg-white bg-[radial-gradient(closest-side,rgba(15,61,76,0),rgba(15,61,76,0.16))]"
     >
       <div className="mx-auto flex max-w-[1920px] flex-col items-center px-6 pb-[100px] pt-[74px] lg:pb-[160px] lg:pt-[142px]">
         <SectionHeader id="about-title" className="w-[210px] lg:w-[404px]">
@@ -36,7 +36,7 @@ export default function About() {
         </SectionHeader>
 
         <div className="mt-[38px] flex w-full max-w-[1080px] flex-col items-center gap-6 lg:mt-[71px] lg:flex-row lg:gap-[67px]">
-          <div className="relative aspect-[4/5] w-[168px] shrink-0 overflow-hidden border-4 border-chip shadow-[0_0_20px_rgba(196,196,196,0.45)] lg:w-[220px]">
+          <div className="relative aspect-[4/5] w-[168px] shrink-0 overflow-hidden border-4 border-coral shadow-[0_0_20px_rgba(255,122,89,0.45)] lg:w-[220px]">
             <Image
               src={profilePhoto}
               alt="Portrait of Jerry"
@@ -45,7 +45,7 @@ export default function About() {
               className="object-cover"
             />
           </div>
-          <div className="w-full max-w-[265px] space-y-4 text-justify font-open-sans text-[12px] font-light leading-[normal] text-black lg:max-w-[763px] lg:space-y-0 lg:text-center lg:text-[15px] lg:font-normal lg:leading-[1.387] lg:text-[#050505]">
+          <div className="w-full max-w-[265px] space-y-4 text-justify font-open-sans text-[12px] font-light leading-[normal] text-black lg:max-w-[763px] lg:space-y-0 lg:text-center lg:text-[15px] lg:font-normal lg:leading-[1.387] lg:text-[#0a2c38]">
             {about.paragraphs.map((p) => (
               <p key={p.slice(0, 12)} className="lg:inline">
                 {p}{" "}
@@ -90,7 +90,7 @@ export default function About() {
               <ul className="mt-[32px] grid grid-cols-2 gap-x-4 gap-y-[28px] sm:grid-cols-3 lg:mt-[48px] lg:grid-cols-4 lg:gap-y-[48px]">
                 {group.items.map((skill) => (
                   <li key={skill.label} className="flex flex-col items-center">
-                    <div aria-hidden="true" className="flex h-[72px] w-[92px] items-center justify-center border border-[#d6d6d6] font-montserrat text-[17px] font-bold text-[#555]">
+                    <div aria-hidden="true" className="flex h-[72px] w-[92px] items-center justify-center border border-[#9fcfc4] font-montserrat text-[17px] font-bold text-[#2b5560]">
                       {skill.glyph}
                     </div>
                     <span className="mt-[12px] text-center font-montserrat text-[12px] font-semibold tracking-[.5px] text-black lg:text-[16px] lg:tracking-[1px]">
