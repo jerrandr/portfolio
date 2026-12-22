@@ -2,7 +2,7 @@ import { site, socials } from "@/data/portfolio";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-plum text-cream">
       <div className="mx-auto flex h-[289px] max-w-[1920px] flex-col items-center pt-[46px] lg:h-[326px] lg:pt-[69px]">
         <a
           href="#top"
@@ -19,7 +19,7 @@ export default function Footer() {
               <a
                 href={social.href}
                 aria-label={social.label}
-                className="flex size-[40px] items-center justify-center bg-chip font-montserrat text-[12px] font-bold text-black transition-opacity hover:opacity-70"
+                className="flex size-[40px] items-center justify-center bg-coral font-montserrat text-[12px] font-bold text-ink transition-opacity hover:opacity-70"
               >
                 {social.shortLabel}
               </a>

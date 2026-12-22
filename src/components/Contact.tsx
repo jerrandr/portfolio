@@ -45,14 +45,14 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="bg-white bg-[radial-gradient(closest-side,rgba(15,61,76,0),rgba(15,61,76,0.16))]"
+      className="bg-cream bg-[radial-gradient(closest-side,rgba(73,54,79,0),rgba(73,54,79,0.12))]"
     >
       <div className="mx-auto flex max-w-[1920px] flex-col items-center px-6 pb-[60px] pt-[62px] lg:pb-[68px] lg:pt-[142px]">
         <SectionHeader id="contact-title" className="w-[156px] lg:w-[367px]">
           CONTACT
         </SectionHeader>
 
-        <p className="mt-[40px] w-full max-w-[313px] text-center font-open-sans text-[15px] font-light leading-[1.387] text-black lg:mt-[59px] lg:max-w-[763px] lg:font-normal">
+        <p className="mt-[40px] w-full max-w-[313px] text-center font-open-sans text-[15px] font-light leading-[1.387] text-ink lg:mt-[59px] lg:max-w-[763px] lg:font-normal">
           {contactIntro}
         </p>
 
@@ -65,11 +65,11 @@ export default function Contact() {
                 href={contact.href}
                 target={contact.external ? "_blank" : undefined}
                 rel={contact.external ? "noreferrer" : undefined}
-                className="group flex min-h-[132px] w-full items-center gap-5 border border-[#9fcfc4] bg-white p-5 text-black shadow-[0_6px_18px_#0a2c381a] transition duration-200 hover:-translate-y-1 hover:border-black hover:shadow-[0_12px_28px_#0a2c3820] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black sm:p-6 lg:min-h-[152px] lg:gap-6 lg:p-7"
+                className="group flex min-h-[132px] w-full items-center gap-5 border border-sage bg-hero p-5 text-ink shadow-[0_6px_18px_#49364f1a] transition duration-200 hover:-translate-y-1 hover:border-coral hover:shadow-[0_12px_28px_#49364f20] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral sm:p-6 lg:min-h-[152px] lg:gap-6 lg:p-7"
               >
                 <span
                   aria-hidden="true"
-                  className="flex size-[52px] shrink-0 items-center justify-center border-2 border-black bg-chip font-montserrat text-[17px] font-bold lg:size-[60px] lg:text-[19px]"
+                  className="flex size-[52px] shrink-0 items-center justify-center border-2 border-plum bg-chip font-montserrat text-[17px] font-bold text-ink lg:size-[60px] lg:text-[19px]"
                 >
                   {contact.icon}
                 </span>
@@ -77,7 +77,7 @@ export default function Contact() {
                   <span className="block font-montserrat text-[18px] font-bold tracking-[1px] sm:text-[19px] lg:text-[21px]">
                     {contact.label}
                   </span>
-                  <span className="mt-2 block break-all font-open-sans text-[13px] leading-snug text-[#2b5560] sm:text-[14px]">
+                  <span className="mt-2 block break-all font-open-sans text-[13px] leading-snug text-plum sm:text-[14px]">
                     {contact.detail}
                   </span>
                 </span>

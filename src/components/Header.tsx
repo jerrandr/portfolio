@@ -40,7 +40,7 @@ export default function Header() {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="flex h-[46px] w-[147px] items-center justify-center font-montserrat text-[17px] font-bold text-white transition-opacity hover:opacity-70"
+                className="flex h-[46px] w-[147px] items-center justify-center font-montserrat text-[17px] font-bold text-cream transition-opacity hover:opacity-70"
               >
                 {item.label}
               </a>
@@ -49,7 +49,7 @@ export default function Header() {
           <li className="ml-[25px]">
             <a
               href={navCta.href}
-              className="flex h-[46px] w-[147px] items-center justify-center rounded-[30px] border-4 border-solid border-white bg-white font-montserrat text-[15px] font-bold text-black transition-opacity hover:opacity-80"
+              className="flex h-[46px] w-[147px] items-center justify-center rounded-[30px] border-4 border-solid border-cream bg-cream font-montserrat text-[15px] font-bold text-ink transition-opacity hover:opacity-80"
             >
               {navCta.label}
             </a>
@@ -59,9 +59,9 @@ export default function Header() {
 
       {/* ───────── Mobile ───────── */}
       <div className="lg:hidden">
-        <div className={`relative h-[57px] ${open ? "border-b border-white" : ""}`}>
+        <div className={`relative h-[57px] ${open ? "border-b border-cream" : ""}`}>
           <a href="#top" aria-label="Back to top" onClick={close} className="absolute left-[10.4%] top-[11px]">
-            <span className="flex size-[35px] items-center justify-center border border-white font-montserrat text-[14px] font-bold text-white">
+            <span className="flex size-[35px] items-center justify-center border border-cream font-montserrat text-[14px] font-bold text-cream">
               JR
             </span>
           </a>
@@ -74,9 +74,9 @@ export default function Header() {
             className="absolute right-[7%] top-[6px] flex size-[45px] items-center justify-center"
           >
             <span aria-hidden="true" className="flex w-[24px] flex-col gap-[5px]">
-              <span className={`h-[2px] bg-white transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`} />
-              <span className={`h-[2px] bg-white transition-opacity ${open ? "opacity-0" : ""}`} />
-              <span className={`h-[2px] bg-white transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
+              <span className={`h-[2px] bg-cream transition-transform ${open ? "translate-y-[7px] rotate-45" : ""}`} />
+              <span className={`h-[2px] bg-cream transition-opacity ${open ? "opacity-0" : ""}`} />
+              <span className={`h-[2px] bg-cream transition-transform ${open ? "-translate-y-[7px] -rotate-45" : ""}`} />
             </span>
           </button>
         </div>
@@ -88,7 +88,7 @@ export default function Header() {
                 <a
                   href={item.href}
                   onClick={close}
-                  className="relative flex h-full items-center justify-center border-t border-white/15 bg-nav font-montserrat text-[12px] font-semibold text-white"
+                  className="relative flex h-full items-center justify-center border-t border-cream/15 bg-nav font-montserrat text-[12px] font-semibold text-cream"
                 >
                   {item.label}
                 </a>
@@ -98,7 +98,7 @@ export default function Header() {
               <a
                 href={navCta.href}
                 onClick={close}
-                className="relative flex h-full items-center justify-center border-t border-white/15 bg-white font-montserrat text-[12px] font-semibold text-black"
+                className="relative flex h-full items-center justify-center border-t border-cream/15 bg-cream font-montserrat text-[12px] font-semibold text-ink"
               >
                 {navCta.label}
               </a>

@@ -11,11 +11,11 @@ export default function Portfolio() {
   const visibleProjects = projects.filter((project) => filter === "all" || project.category === filter);
 
   return (
-    <section id="portfolio" aria-labelledby="portfolio-title" className="bg-ink text-white">
+    <section id="portfolio" aria-labelledby="portfolio-title" className="bg-plum text-cream">
       <div className="relative flex h-[194px] items-center justify-center overflow-hidden lg:h-[321px]">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,#1d6b73_0%,#0f3d4c_68%)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-white/10" />
-        <SectionHeader id="portfolio-title" className="relative w-[210px] !text-white lg:w-[482px]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,#ed9a72_0%,#49364f_68%)]" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-cream/10" />
+        <SectionHeader id="portfolio-title" className="relative w-[210px] !border-cream !text-cream lg:w-[482px]">
           PROJECTS
         </SectionHeader>
       </div>
@@ -30,7 +30,7 @@ export default function Portfolio() {
               aria-selected={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={`h-[48px] px-1 font-montserrat text-[9px] font-semibold transition-colors sm:text-[11px] lg:h-[48px] lg:text-[13px] ${
-                filter === f.id ? "text-[#ecf8f4]" : "text-muted hover:text-[#ecf8f4]"
+                filter === f.id ? "text-cream" : "text-muted hover:text-cream"
               }`}
             >
               {f.label}
@@ -39,7 +39,7 @@ export default function Portfolio() {
         </div>
         <div className="relative h-[2px] bg-muted">
           <div
-            className="absolute inset-y-0 w-1/4 bg-[#ecf8f4] transition-transform duration-300"
+            className="absolute inset-y-0 w-1/4 bg-sun transition-transform duration-300"
             style={{ transform: `translateX(${activeIndex * 100}%)` }}
           />
         </div>
@@ -47,25 +47,25 @@ export default function Portfolio() {
 
       <ul className="mt-[40px] grid grid-cols-1 lg:mt-[32px] lg:grid-cols-3">
         {visibleProjects.map((project, index) => (
-          <li key={project.id} className="relative min-h-[310px] overflow-hidden border-b border-white/10 bg-[#11485a] p-7 sm:p-10 lg:min-h-[400px] lg:p-11">
+          <li key={project.id} className="relative min-h-[310px] overflow-hidden border-b border-cream/10 bg-[#624b70] p-7 sm:p-10 lg:min-h-[400px] lg:p-11">
             <div
               aria-hidden="true"
               className={`absolute inset-0 opacity-60 ${
                 index % 3 === 0
-                  ? "bg-[radial-gradient(ellipse_at_85%_15%,#b4533f_0%,transparent_58%)]"
+                  ? "bg-[radial-gradient(ellipse_at_85%_15%,#ed9a72_0%,transparent_58%)]"
                   : index % 3 === 1
-                    ? "bg-[linear-gradient(135deg,#1d6b73_0%,#0f3d4c_68%)]"
-                    : "bg-[radial-gradient(ellipse_at_15%_85%,#8a6a2c_0%,transparent_60%)]"
+                    ? "bg-[linear-gradient(135deg,#a6b99a_0%,#49364f_68%)]"
+                    : "bg-[radial-gradient(ellipse_at_15%_85%,#f4c95d_0%,transparent_60%)]"
               }`}
             />
             <div className="relative flex h-full flex-col">
-              <span aria-hidden="true" className="font-montserrat text-[38px] font-bold tracking-[-2px] text-white/20 lg:text-[50px]">
+              <span aria-hidden="true" className="font-montserrat text-[38px] font-bold tracking-[-2px] text-cream/20 lg:text-[50px]">
                 {project.mark}
               </span>
               <p className="mt-5 font-montserrat text-[10px] font-semibold italic tracking-[1px] text-[#a9d3cc]">
                 {project.categoryLabel} · {project.tagline}
               </p>
-              <h3 className="mt-3 break-words font-montserrat text-[22px] font-bold leading-[1.25] tracking-[1px] text-white lg:text-[25px]">
+              <h3 className="mt-3 break-words font-montserrat text-[22px] font-bold leading-[1.25] tracking-[1px] text-cream lg:text-[25px]">
                 {project.title}
               </h3>
               <p className="mt-3 max-w-[470px] font-open-sans text-[13px] leading-[1.55] text-[#d5ece6] lg:text-[14px]">
@@ -73,7 +73,7 @@ export default function Portfolio() {
               </p>
               <ul aria-label={`${project.title} technology stack`} className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
-                  <li key={item} className="border border-white/20 px-2 py-1 font-montserrat text-[9px] font-semibold tracking-[.5px] text-[#e2f4ee]">
+                  <li key={item} className="border border-cream/20 px-2 py-1 font-montserrat text-[9px] font-semibold tracking-[.5px] text-cream">
                     {item}
                   </li>
                 ))}
@@ -96,7 +96,7 @@ export default function Portfolio() {
         )}
       </ul>
 
-      <p className="flex h-[48px] items-center justify-center py-[11px] text-center font-montserrat text-[16px] font-semibold text-[#ecf8f4] lg:text-[20px]">
+      <p className="flex h-[48px] items-center justify-center py-[11px] text-center font-montserrat text-[16px] font-semibold text-cream lg:text-[20px]">
         {projectsFooter}
       </p>
     </section>
