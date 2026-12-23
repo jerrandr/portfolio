@@ -1,37 +1,32 @@
-import BracketLink from "./BracketLink";
-import { about, services, site } from "@/data/portfolio";
+import { about, services } from "@/data/portfolio";
 
 export default function Focus() {
   return (
-    <section aria-labelledby="focus-title" className="relative overflow-hidden bg-itb text-cream">
-      <div aria-hidden="true" className="absolute -right-[8%] top-[-20%] size-[460px] rotate-12 border border-cream/10 lg:size-[680px]" />
-      <div aria-hidden="true" className="absolute -right-[3%] top-[10%] size-[320px] -rotate-12 border border-cream/10 lg:size-[500px]" />
-      <div className="relative mx-auto flex max-w-[1920px] flex-col items-center px-6 pb-[69px] pt-[41px] lg:items-start lg:px-[calc(var(--u)*102)] lg:pb-[70px] lg:pt-[49px]">
-        <h2
-          id="focus-title"
-          className="flex h-[63px] items-center font-montserrat text-[25px] font-bold tracking-[4.63px] lg:text-[30px] lg:tracking-[5.56px]"
-        >
-          ENGINEERING FOCUS
-        </h2>
-        <p className="mt-[18px] w-full max-w-[284px] text-justify font-open-sans text-[15px] leading-[1.5] lg:mt-0 lg:max-w-[880px]">
+    <section aria-labelledby="focus-title" className="bg-[#0A0A0A] text-white">
+      <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <div className="grid gap-10 lg:grid-cols-[250px_1fr] lg:gap-16">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF6B00]">01 / Focus</p>
+            <h2 id="focus-title" className="mt-4 font-montserrat text-[34px] font-black leading-none tracking-[-0.04em]">What I build.</h2>
+          </div>
+          <div className="grid gap-px overflow-hidden rounded-[12px] border border-white/10 bg-white/10 md:grid-cols-3">
+            {services.map((service, index) => (
+              <article key={service.id} className="min-h-[220px] bg-[#0A0A0A] p-6 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-11 items-center justify-center rounded-[6px] bg-[#FF6B00] font-mono text-[12px] font-black text-[#0A0A0A]">
+                    {service.glyph}
+                  </span>
+                  <span className="font-mono text-[10px] text-white/40">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="mt-8 font-montserrat text-[16px] font-black leading-[1.2] tracking-[0.04em]">{service.title}</h3>
+                <p className="mt-3 text-[13px] leading-[1.7] text-white/60">{service.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <p className="mt-10 max-w-[850px] border-t border-white/10 pt-7 text-[14px] leading-[1.8] text-white/70">
           {about.paragraphs[0]} {about.paragraphs[1]}
         </p>
-        <ul className="mt-7 flex max-w-[800px] flex-wrap justify-center gap-2 lg:justify-start">
-          {site.focusAreas.map((item) => (
-            <li key={item} className="border border-cream/25 px-3 py-2 font-montserrat text-[10px] font-semibold tracking-[1px] lg:text-[12px]">
-              {item}
-            </li>
-          ))}
-        </ul>
-        <BracketLink
-          href={about.cta.href}
-          className="mt-[32px] h-[32px] w-[170px] self-center font-montserrat text-[13px] font-semibold text-cream lg:self-start lg:text-[15px]"
-        >
-          EXPLORE PROJECTS
-        </BracketLink>
-        <div aria-hidden="true" className="absolute right-[8%] top-[27%] hidden w-[240px] flex-col gap-5 border-l border-cream/20 pl-5 font-montserrat text-[12px] tracking-[2px] text-cream/60 lg:flex">
-          {services.map((service) => <span key={service.id}>{service.glyph} &nbsp; {service.title}</span>)}
-        </div>
       </div>
     </section>
   );

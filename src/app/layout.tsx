@@ -10,10 +10,22 @@ import { site } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: "https://github.com/jerrandr" }],
+  openGraph: {
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#49364f",
+  themeColor: "#0A0A0A",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

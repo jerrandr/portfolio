@@ -11,9 +11,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: "About me", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#portfolio" },
+  { label: "Skills", href: "#skills" },
 ] as const;
 
 export const navCta = { label: "CONTACT ME", href: "#contact" } as const;
@@ -99,7 +99,7 @@ export const skillGroups: { title: string; items: Skill[] }[] = [
   },
 ];
 
-export type ProjectCategory = "ai-data" | "systems" | "python";
+export type ProjectCategory = "ai-data" | "systems" | "python" | "java" | "web";
 
 export type Project = {
   id: string;
@@ -118,9 +118,71 @@ export const filters: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "ai-data", label: "AI & DATA" },
   { id: "systems", label: "SYSTEMS & C/C++" },
   { id: "python", label: "PYTHON PROJECTS" },
+  { id: "java", label: "JAVA" },
+  { id: "web", label: "WEB" },
 ];
 
 export const projects: Project[] = [
+  {
+    id: "portfolio",
+    title: "Portfolio",
+    category: "web",
+    categoryLabel: "WEB",
+    tagline: "Next.js · React · TypeScript",
+    description:
+      "A responsive personal portfolio built with Next.js, React, and TypeScript to present my projects, skills, and contact information.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    mark: "WEB",
+    github: "https://github.com/jerrandr/portfolio",
+  },
+  {
+    id: "-avaj-launcher-",
+    title: "avaj-launcher",
+    category: "java",
+    categoryLabel: "JAVA",
+    tagline: "Observer · Singleton · Factory",
+    description:
+      "A Java aircraft weather simulator that reads a scenario file and uses Observer, Singleton, and Factory patterns to model aircraft behavior.",
+    stack: ["Java", "UML", "Design patterns"],
+    mark: "JAVA",
+    github: "https://github.com/jerrandr/-avaj-launcher-",
+  },
+  {
+    id: "learnPython",
+    title: "Python Learning Projects",
+    category: "python",
+    categoryLabel: "PYTHON PROJECTS",
+    tagline: "Fundamentals · data · object-oriented programming",
+    description:
+      "A collection of beginner Python projects covering conditionals, loops, lists, dictionaries, file storage, functions, and object-oriented programming.",
+    stack: ["Python", "CLI", "OOP"],
+    mark: "PY",
+    github: "https://github.com/jerrandr/learnPython",
+  },
+  {
+    id: "printf",
+    title: "ft_printf",
+    category: "systems",
+    categoryLabel: "SYSTEMS & C/C++",
+    tagline: "C · formatted output · variadic functions",
+    description:
+      "A C implementation of formatted output behavior, recreated to practice parsing, variadic functions, formatting, and low-level output handling.",
+    stack: ["C", "Variadic functions", "Make"],
+    mark: "ft",
+    github: "https://github.com/jerrandr/printf",
+  },
+  {
+    id: "libft",
+    title: "libft",
+    category: "systems",
+    categoryLabel: "SYSTEMS & C/C++",
+    tagline: "C library · string and memory utilities",
+    description:
+      "A custom C utility library recreating common standard-library functions for strings, memory handling, character checks, and linked-list operations.",
+    stack: ["C", "Memory", "String utilities"],
+    mark: "LIB",
+    github: "https://github.com/jerrandr/libft",
+  },
   {
     id: "ft_linear_regression",
     title: "ft_linear_regression",

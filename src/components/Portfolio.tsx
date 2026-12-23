@@ -7,21 +7,20 @@ import { filters, projects, projectsFooter, type ProjectCategory } from "@/data/
 
 export default function Portfolio() {
   const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
-  const activeIndex = filters.findIndex((f) => f.id === filter);
   const visibleProjects = projects.filter((project) => filter === "all" || project.category === filter);
 
   return (
-    <section id="portfolio" aria-labelledby="portfolio-title" className="bg-plum text-cream">
-      <div className="relative flex h-[194px] items-center justify-center overflow-hidden lg:h-[321px]">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,#ed9a72_0%,#49364f_68%)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-cream/10" />
-        <SectionHeader id="portfolio-title" className="relative w-[210px] !border-cream !text-cream lg:w-[482px]">
-          PROJECTS
-        </SectionHeader>
-      </div>
+    <section id="portfolio" aria-labelledby="portfolio-title" className="bg-[#F3F3F3]">
+      <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHeader id="portfolio-title" className="max-w-[500px]">Projects</SectionHeader>
+          <p className="max-w-[390px] text-[14px] leading-[1.7] text-[#777777]">
+            A selection of systems, machine-learning, and application projects from my GitHub profile.
+          </p>
+        </div>
 
-      <div className="mx-auto mt-[17px] w-[min(94%,760px)] lg:mt-[32px]" role="tablist" aria-label="Filter projects">
-        <div className="grid grid-cols-4">
+      <div className="mt-10 overflow-x-auto border-b border-[#E5E5E5]" role="tablist" aria-label="Filter projects">
+        <div className="flex min-w-[820px] gap-1">
           {filters.map((f) => (
             <button
               key={f.id}
@@ -29,76 +28,63 @@ export default function Portfolio() {
               role="tab"
               aria-selected={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`h-[48px] px-1 font-montserrat text-[9px] font-semibold transition-colors sm:text-[11px] lg:h-[48px] lg:text-[13px] ${
-                filter === f.id ? "text-cream" : "text-muted hover:text-cream"
+              className={`relative h-12 px-4 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-colors ${
+                filter === f.id ? "text-[#0A0A0A]" : "text-[#777777] hover:text-[#0A0A0A]"
               }`}
             >
               {f.label}
+              {filter === f.id && <span aria-hidden="true" className="absolute inset-x-3 bottom-[-1px] h-[3px] bg-[#FF6B00]" />}
             </button>
           ))}
         </div>
-        <div className="relative h-[2px] bg-muted">
-          <div
-            className="absolute inset-y-0 w-1/4 bg-sun transition-transform duration-300"
-            style={{ transform: `translateX(${activeIndex * 100}%)` }}
-          />
-        </div>
       </div>
 
-      <ul className="mt-[40px] grid grid-cols-1 lg:mt-[32px] lg:grid-cols-3">
+      <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
         {visibleProjects.map((project, index) => (
-          <li key={project.id} className="relative min-h-[310px] overflow-hidden border-b border-cream/10 bg-[#624b70] p-7 sm:p-10 lg:min-h-[400px] lg:p-11">
-            <div
-              aria-hidden="true"
-              className={`absolute inset-0 opacity-60 ${
-                index % 3 === 0
-                  ? "bg-[radial-gradient(ellipse_at_85%_15%,#ed9a72_0%,transparent_58%)]"
-                  : index % 3 === 1
-                    ? "bg-[linear-gradient(135deg,#a6b99a_0%,#49364f_68%)]"
-                    : "bg-[radial-gradient(ellipse_at_15%_85%,#f4c95d_0%,transparent_60%)]"
-              }`}
-            />
-            <div className="relative flex h-full flex-col">
-              <span aria-hidden="true" className="font-montserrat text-[38px] font-bold tracking-[-2px] text-cream/20 lg:text-[50px]">
+          <li
+            key={project.id}
+            className={`group relative min-h-[390px] overflow-hidden rounded-[12px] border border-white/10 bg-[#0A0A0A] p-6 text-white transition-[transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(10,10,10,0.08)] sm:p-8 ${index % 5 === 0 ? "lg:col-span-7" : "lg:col-span-5"}`}
+          >
+            <div className="flex h-full flex-col">
+              <div className="flex items-start justify-between">
+                <span aria-hidden="true" className="font-montserrat text-[38px] font-black tracking-[-0.05em] text-[#FF6B00]">
                 {project.mark}
-              </span>
-              <p className="mt-5 font-montserrat text-[10px] font-semibold italic tracking-[1px] text-[#a9d3cc]">
-                {project.categoryLabel} · {project.tagline}
+                </span>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white/50">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <p className="mt-8 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#FF6B00]">
+                {project.categoryLabel}
               </p>
-              <h3 className="mt-3 break-words font-montserrat text-[22px] font-bold leading-[1.25] tracking-[1px] text-cream lg:text-[25px]">
+              <h3 className="mt-3 break-words font-montserrat text-[24px] font-black leading-[1.12] tracking-[-0.03em] text-white">
                 {project.title}
               </h3>
-              <p className="mt-3 max-w-[470px] font-open-sans text-[13px] leading-[1.55] text-[#d5ece6] lg:text-[14px]">
+              <p className="mt-4 max-w-[520px] text-[14px] leading-[1.7] text-white/65">
                 {project.description}
               </p>
               <ul aria-label={`${project.title} technology stack`} className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
-                  <li key={item} className="border border-cream/20 px-2 py-1 font-montserrat text-[9px] font-semibold tracking-[.5px] text-cream">
+                  <li key={item} className="rounded-[6px] bg-white/10 px-2 py-1 font-mono text-[9px] font-bold text-white/70">
                     {item}
                   </li>
                 ))}
               </ul>
-              <BracketLink
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-auto h-[32px] w-[144px] font-montserrat text-[11px] font-semibold tracking-[1px]"
-              >
-                VIEW ON GITHUB
+              <BracketLink href={project.github} target="_blank" rel="noreferrer"
+                className="mt-auto w-fit border-0 px-0 py-2 text-white hover:text-[#FF6B00]">
+                View on GitHub <span aria-hidden="true" className="ml-1">↗</span>
               </BracketLink>
             </div>
           </li>
         ))}
         {visibleProjects.length === 0 && (
-          <li className="col-span-full py-16 text-center font-open-sans text-sm text-muted">
+          <li className="col-span-full py-16 text-center text-sm text-[#777777]">
             No projects in this category yet.
           </li>
         )}
       </ul>
-
-      <p className="flex h-[48px] items-center justify-center py-[11px] text-center font-montserrat text-[16px] font-semibold text-cream lg:text-[20px]">
-        {projectsFooter}
-      </p>
+      <p className="mt-8 text-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#777777]">{projectsFooter}</p>
+      </div>
     </section>
   );
 }

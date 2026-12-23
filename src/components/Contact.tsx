@@ -42,42 +42,39 @@ const contacts = [
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className="bg-cream bg-[radial-gradient(closest-side,rgba(73,54,79,0),rgba(73,54,79,0.12))]"
-    >
-      <div className="mx-auto flex max-w-[1920px] flex-col items-center px-6 pb-[60px] pt-[62px] lg:pb-[68px] lg:pt-[142px]">
-        <SectionHeader id="contact-title" className="w-[156px] lg:w-[367px]">
-          CONTACT
-        </SectionHeader>
+    <section id="contact" aria-labelledby="contact-title" className="bg-white">
+      <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <SectionHeader id="contact-title" className="max-w-[650px]">
+            Have a project in mind?
+          </SectionHeader>
+          <p className="max-w-[520px] text-[16px] leading-[1.8] text-[#777777] lg:justify-self-end">
+            {contactIntro}
+          </p>
+        </div>
 
-        <p className="mt-[40px] w-full max-w-[313px] text-center font-open-sans text-[15px] font-light leading-[1.387] text-ink lg:mt-[59px] lg:max-w-[763px] lg:font-normal">
-          {contactIntro}
-        </p>
+        <Separator className="mt-12" />
 
-        <Separator className="mt-[32px] lg:mt-[42px]" />
-
-        <ul className="mt-[38px] grid w-full max-w-[1120px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-[56px] lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {contacts.map((contact) => (
             <li key={contact.label}>
               <a
                 href={contact.href}
                 target={contact.external ? "_blank" : undefined}
                 rel={contact.external ? "noreferrer" : undefined}
-                className="group flex min-h-[132px] w-full items-center gap-5 border border-sage bg-hero p-5 text-ink shadow-[0_6px_18px_#49364f1a] transition duration-200 hover:-translate-y-1 hover:border-coral hover:shadow-[0_12px_28px_#49364f20] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral sm:p-6 lg:min-h-[152px] lg:gap-6 lg:p-7"
+                className="group flex min-h-[136px] items-center gap-5 rounded-[12px] border border-[#E5E5E5] bg-[#F3F3F3] p-5 text-[#0A0A0A] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-1 hover:border-[#FF6B00] hover:bg-white"
               >
                 <span
                   aria-hidden="true"
-                  className="flex size-[52px] shrink-0 items-center justify-center border-2 border-plum bg-chip font-montserrat text-[17px] font-bold text-ink lg:size-[60px] lg:text-[19px]"
+                  className="flex size-[52px] shrink-0 items-center justify-center rounded-[8px] bg-[#0A0A0A] font-mono text-[12px] font-black text-white transition-colors group-hover:bg-[#FF6B00] group-hover:text-[#0A0A0A]"
                 >
                   {contact.icon}
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-montserrat text-[18px] font-bold tracking-[1px] sm:text-[19px] lg:text-[21px]">
+                  <span className="block font-montserrat text-[17px] font-black">
                     {contact.label}
                   </span>
-                  <span className="mt-2 block break-all font-open-sans text-[13px] leading-snug text-plum sm:text-[14px]">
+                  <span className="mt-2 block break-all text-[12px] leading-snug text-[#777777]">
                     {contact.detail}
                   </span>
                 </span>

@@ -1,7 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --u: min(100vw / 1920, 1px);
+  --color-primary: #0a0a0a;
+  --color-accent: #ff6b00;
+  --color-background: #ffffff;
+  --color-surface: #f3f3f3;
+  --color-text: #0a0a0a;
+  --color-text-secondary: #777777;
+  --color-border: #e5e5e5;
+  --color-hover: #e9e9e9;
 }
 
 @theme inline {
@@ -9,36 +16,75 @@
   --font-open-sans: "Open Sans Variable", "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-raleway: "Raleway Variable", "Raleway", ui-sans-serif, system-ui, sans-serif;
   --font-nunito: "Nunito Variable", "Nunito", ui-sans-serif, system-ui, sans-serif;
-
-  --color-cream: #f7edda;
-  --color-coral: #ed9a72;
-  --color-sun: #f4c95d;
-  --color-sage: #a6b99a;
-  --color-plum: #49364f;
-  --color-ink: #30243b;
-  --color-nav: #49364f;
-  --color-itb: #624b70;
-  --color-hero: #e8dcc7;
-  --color-chip: #f4c95d;
-  --color-muted: #b9adc3;
-  --color-placeholder: #786b82;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 66px;
-  background: #30243b;
+  scroll-padding-top: 76px;
+  background: var(--color-background);
 }
 
 body {
-  background: #f7edda;
-  color: #30243b;
+  background: var(--color-background);
+  color: var(--color-text);
   font-family: var(--font-open-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.hero-enter {
+  animation: hero-enter 700ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hero-enter-delay {
+  animation: hero-enter 700ms 120ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.section-enter {
+  animation: section-enter 600ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes section-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-progress {
+  transform-origin: left;
+  animation: scroll-progress linear;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

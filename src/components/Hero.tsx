@@ -1,141 +1,61 @@
 import { site, socials } from "@/data/portfolio";
 
-const pct = (n: number, d: number) => `${(n / d) * 100}%`;
-/** Scale design-space values with the desktop hero frame. */
-const u = (n: number) => `calc(var(--u) * ${n})`;
-
-const W = 1920;
-const H = 1022;
-const box = (x: number, y: number, w: number, h: number) => ({
-  left: pct(x, W),
-  top: pct(y, H),
-  width: pct(w, W),
-  height: pct(h, H),
-});
-
-const button =
-  "inline-flex items-center justify-center border-x-2 border-current px-4 py-2 font-montserrat text-[12px] font-bold tracking-[1px] text-ink transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current lg:text-[14px]";
-
 export default function Hero() {
   return (
-    <section aria-label="Introduction">
-      <div className="hidden overflow-hidden bg-hero lg:block">
-        <div className="relative mx-auto aspect-[1920/1022] w-full max-w-[1920px]">
-          <div
-            aria-hidden
-            className="absolute bg-ink"
-            style={{ ...box(900, -175, 1150, 1370), transform: "rotate(10deg)" }}
-          />
-
-          <a
-            href="#top"
-            aria-label="Back to top"
-            className="absolute flex items-center justify-center border-2 border-ink font-montserrat text-[22px] font-bold text-ink"
-            style={{ ...box(272, 72, 60, 50), fontSize: u(22) }}
-          >
-            JR
-          </a>
-
-          <div className="absolute text-ink" style={box(270, 286, 570, 450)}>
-            <p className="font-raleway font-bold leading-[normal]" style={{ fontSize: u(38) }}>
-              Hi, I&apos;m
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-[12px] font-raleway font-bold leading-[1.05]"
-              style={{ fontSize: u(54) }}
-            >
-              {site.name}
-            </h1>
-            <p
-              className="mt-[14px] font-raleway font-extrabold leading-[normal] text-[#5c4965]"
-              style={{ fontSize: u(23) }}
-            >
-              {site.role}
-            </p>
-            <p className="mt-[15px] max-w-[520px] font-open-sans leading-[1.5] text-[#49364f]" style={{ fontSize: u(16) }}>
-              {site.description}
-            </p>
-            <div className="mt-[24px] flex gap-6">
-              <a href="#portfolio" className={button}>VIEW PROJECTS</a>
-              <a href="#contact" className={button}>CONTACT ME</a>
-            </div>
-            <div className="mt-[23px] flex gap-3">
-              {socials.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="flex size-[40px] items-center justify-center bg-chip font-montserrat text-[13px] font-bold text-ink shadow-[0_4px_4px_0_#30243b40] transition-transform hover:-translate-y-0.5"
-                >
-                  {social.shortLabel}
-                </a>
-              ))}
-            </div>
+    <section aria-label="Introduction" className="relative min-h-[680px] overflow-hidden border-b border-[#E5E5E5] bg-white pt-[64px] lg:min-h-[780px] lg:pt-[76px]">
+      <div aria-hidden="true" className="absolute right-[-12%] top-[18%] hidden aspect-square w-[48vw] rounded-full border-[1px] border-[#E5E5E5] lg:block" />
+      <div aria-hidden="true" className="absolute right-[-4%] top-[30%] hidden aspect-square w-[31vw] rounded-full border-[1px] border-[#E5E5E5] lg:block" />
+      <div className="mx-auto grid min-h-[616px] max-w-[1280px] items-center px-5 pb-12 sm:px-8 lg:min-h-[704px] lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,.55fr)] lg:px-12">
+        <div className="hero-enter relative z-10 max-w-[820px]">
+          <p className="mb-6 flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#777777]">
+            <span className="size-2 bg-[#FF6B00]" />
+            Hello, I&apos;m a developer
+          </p>
+          <h1 id="hero-title" className="font-montserrat text-[clamp(48px,12vw,96px)] font-black leading-[0.86] tracking-[-0.065em] text-[#0A0A0A]">
+            {site.name.split(" ")[0]}
+            <br />
+            <span className="text-[#FF6B00]">{site.name.split(" ").slice(1).join(" ")}</span>
+          </h1>
+          <p className="mt-7 max-w-[680px] font-montserrat text-[18px] font-bold leading-[1.35] text-[#0A0A0A] sm:text-[24px]">
+            {site.role}
+          </p>
+          <p className="mt-4 max-w-[610px] text-[15px] leading-[1.75] text-[#777777] sm:text-[16px]">
+            {site.description}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#portfolio" className="rounded-[8px] bg-[#0A0A0A] px-6 py-4 font-montserrat text-[12px] font-black uppercase tracking-[0.08em] text-white transition-transform duration-200 hover:-translate-y-1">
+              Explore work <span aria-hidden="true" className="ml-2 text-[#FF6B00]">↘</span>
+            </a>
+            <a href="#contact" className="rounded-[8px] border border-[#0A0A0A] px-6 py-4 font-montserrat text-[12px] font-black uppercase tracking-[0.08em] text-[#0A0A0A] transition-colors duration-200 hover:bg-[#F3F3F3]">
+              Contact me
+            </a>
           </div>
-
-          <div
-            aria-hidden="true"
-            className="absolute flex flex-col justify-center border border-cream/15 bg-[#49364f] px-[5%] text-cream shadow-[0_20px_60px_#30243b40]"
-            style={box(1040, 180, 570, 660)}
-          >
-            <p className="font-montserrat text-[12px] font-bold tracking-[4px] text-[#8fc7bd]" style={{ fontSize: u(14) }}>
-              ENGINEERING FOCUS
-            </p>
-            <div className="mt-[35px] space-y-[24px]">
-              {site.focusAreas.map((label, index) => (
-                <div key={label} className="flex items-center gap-5 border-b border-cream/20 pb-5">
-                  <span className="font-montserrat text-[13px] text-[#8fc7bd]" style={{ fontSize: u(15) }}>{String(index + 1).padStart(2, "0")}</span>
-                  <span className="font-montserrat text-[15px] font-semibold tracking-[2px]" style={{ fontSize: u(18) }}>
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <p className="mt-[35px] font-open-sans text-[13px] text-[#a9d3cc]" style={{ fontSize: u(15) }}>
-              {site.location} · Software development
-            </p>
+          <div className="mt-7 flex gap-2">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                className="flex size-10 items-center justify-center rounded-[6px] border border-[#E5E5E5] font-mono text-[11px] font-bold text-[#0A0A0A] transition-colors duration-200 hover:border-[#FF6B00] hover:bg-[#FF6B00]"
+              >
+                {social.shortLabel}
+              </a>
+            ))}
           </div>
         </div>
-      </div>
 
-      <div className="bg-ink lg:hidden">
-        <div className="relative mx-auto aspect-[375/771] w-full max-w-[520px] overflow-hidden bg-ink px-[9.87%] pt-[19%] text-cream">
-          <div
-            aria-hidden="true"
-            className="absolute right-[-18%] top-[13%] h-[43%] w-[100%] border border-cream/15 bg-[#49364f] p-[7%] shadow-2xl"
-            style={{ transform: "rotate(-7deg)" }}
-          >
-            <div className="space-y-5" style={{ transform: "rotate(7deg)" }}>
-              <p className="font-montserrat text-[10px] font-bold tracking-[3px] text-[#8fc7bd]">ENGINEERING FOCUS</p>
-              {site.focusAreas.map((area, index) => (
-                <p key={area} className={`${index < site.focusAreas.length - 1 ? "border-b border-cream/20 pb-3" : ""} font-montserrat text-[12px] font-semibold tracking-[1.5px]`}>
-                  {area.toUpperCase()}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          <div className="absolute inset-x-0 bottom-0 h-[34%] bg-hero" style={{ clipPath: "polygon(0 16%, 100% 0, 100% 100%, 0 100%)" }} />
-          <div className="absolute bottom-[5%] left-[9.87%] right-[8%] text-ink">
-            <span className="font-raleway text-[18px] font-bold leading-[normal]">Hi, I&apos;m</span>
-            <h1 id="hero-title-mobile" className="font-raleway text-[clamp(22px,7vw,32px)] font-bold leading-[1.05]">
-              {site.name}
-            </h1>
-            <p className="mt-1 font-raleway text-[11px] font-extrabold leading-[normal] text-[#49364f]">{site.role}</p>
-            <div className="mt-3 flex gap-4">
-              <a href="#portfolio" className="border-x-2 border-ink px-2 py-1 font-montserrat text-[10px] font-bold tracking-[.5px]">PROJECTS</a>
-              <a href="#contact" className="border-x-2 border-ink px-2 py-1 font-montserrat text-[10px] font-bold tracking-[.5px]">CONTACT</a>
-            </div>
-            <div className="mt-3 flex gap-2">
-              {socials.map((social) => (
-                <a key={social.label} href={social.href} aria-label={social.label} className="flex size-[26px] items-center justify-center bg-chip font-montserrat text-[9px] font-bold">
-                  {social.shortLabel}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+        <aside className="hero-enter-delay relative mt-12 hidden border-l border-[#E5E5E5] pl-10 lg:block">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#777777]">Engineering focus</p>
+          <ol className="mt-6">
+            {site.focusAreas.map((area, index) => (
+              <li key={area} className="flex items-start gap-4 border-t border-[#E5E5E5] py-5">
+                <span className="font-mono text-[11px] text-[#FF6B00]">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-montserrat text-[13px] font-bold uppercase tracking-[0.08em] text-[#0A0A0A]">{area}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[#777777]">{site.location} / Remote</p>
+        </aside>
       </div>
     </section>
   );

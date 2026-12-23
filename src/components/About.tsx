@@ -7,16 +7,16 @@ import { about, services, skillGroups } from "@/data/portfolio";
 
 function Service({ s }: { s: (typeof services)[number] }) {
   return (
-    <article className="relative">
-      <div className="flex items-center gap-5">
-        <span aria-hidden="true" className="flex size-[52px] shrink-0 items-center justify-center bg-sun font-montserrat text-[14px] font-bold text-ink lg:size-[64px]">
+    <article className="border-t border-[#E5E5E5] py-6">
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-[6px] bg-[#FF6B00] font-mono text-[11px] font-black text-[#0A0A0A]">
           {s.glyph}
         </span>
-        <h3 className="font-montserrat text-[17px] font-bold tracking-[2px] text-ink lg:text-[20px] lg:tracking-[3px]">
+        <h3 className="font-montserrat text-[15px] font-black tracking-[0.04em] text-[#0A0A0A]">
           {s.title}
         </h3>
       </div>
-      <p className="ml-[72px] mt-3 max-w-[431px] text-justify font-open-sans text-[13px] font-light leading-[1.5] text-ink lg:ml-[84px] lg:text-[14px]">
+      <p className="mt-3 text-[13px] leading-[1.7] text-[#777777]">
         {s.text}
       </p>
     </article>
@@ -25,82 +25,69 @@ function Service({ s }: { s: (typeof services)[number] }) {
 
 export default function About() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="bg-cream bg-[radial-gradient(closest-side,rgba(73,54,79,0),rgba(73,54,79,0.12))]"
-    >
-      <div className="mx-auto flex max-w-[1920px] flex-col items-center px-6 pb-[100px] pt-[74px] lg:pb-[160px] lg:pt-[142px]">
-        <SectionHeader id="about-title" className="w-[210px] lg:w-[404px]">
-          ABOUT ME
-        </SectionHeader>
+    <section id="about" aria-labelledby="about-title" className="bg-white">
+      <div className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <SectionHeader id="about-title" className="max-w-[500px]">About me</SectionHeader>
 
-        <div className="mt-[38px] flex w-full max-w-[1080px] flex-col items-center gap-6 lg:mt-[71px] lg:flex-row lg:gap-[67px]">
-          <div className="relative aspect-[4/5] w-[168px] shrink-0 overflow-hidden border-4 border-coral shadow-[0_0_20px_rgba(255,122,89,0.45)] lg:w-[220px]">
+        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[320px_1fr] lg:gap-16">
+          <div className="relative aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-[12px] bg-[#F3F3F3]">
+            <div aria-hidden="true" className="absolute right-0 top-0 z-10 h-16 w-16 border-r-[16px] border-t-[16px] border-[#FF6B00]" />
             <Image
               src={profilePhoto}
               alt="Portrait of Jerry"
               fill
-              sizes="(min-width: 1024px) 220px, 168px"
+              sizes="(min-width: 1024px) 320px, (min-width: 640px) 320px, 100vw"
               className="object-cover"
             />
           </div>
-          <div className="w-full max-w-[265px] space-y-4 text-justify font-open-sans text-[12px] font-light leading-[normal] text-ink lg:max-w-[763px] lg:space-y-0 lg:text-center lg:text-[15px] lg:font-normal lg:leading-[1.387] lg:text-plum">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#777777]">Based in Madagascar / Working globally</p>
+            <div className="mt-6 space-y-5 text-[16px] leading-[1.85] text-[#777777]">
             {about.paragraphs.map((p) => (
-              <p key={p.slice(0, 12)} className="lg:inline">
-                {p}{" "}
-              </p>
+              <p key={p.slice(0, 12)}>{p}</p>
             ))}
+            </div>
+            <BracketLink href={about.cta.href} className="mt-8 border-[#0A0A0A] bg-[#0A0A0A] text-white hover:bg-[#FF6B00] hover:text-[#0A0A0A]">
+              {about.cta.label} <span aria-hidden="true">↘</span>
+            </BracketLink>
           </div>
         </div>
 
-        <BracketLink
-          href={about.cta.href}
-          className="mt-[30px] h-[40px] w-[148px] font-montserrat text-[13px] font-bold tracking-[1.3px] text-ink lg:mt-[67px] lg:h-[32px] lg:w-[139px] lg:border-x-2 lg:text-[15px] lg:font-semibold lg:tracking-normal"
-        >
-          {about.cta.label}
-        </BracketLink>
-
-        <Separator className="mt-[66px] lg:mt-[85px]" />
-
-        <div className="mt-[61px] grid w-full max-w-[290px] gap-y-[23px] lg:mt-[108px] lg:max-w-[1066px] lg:grid-cols-[516px_483px] lg:justify-between lg:gap-x-[67px] lg:gap-y-[14px]">
-          {services.map((s, i) => (
-            <div key={s.id} className={i === 2 ? "lg:col-span-2 lg:ml-[294px]" : ""}>
+        <div className="mt-16 grid gap-5 md:grid-cols-3">
+          {services.map((s) => (
+            <div key={s.id}>
               <Service s={s} />
             </div>
           ))}
         </div>
 
-        <Separator className="mt-[61px] lg:mt-[80px]" />
+        <Separator className="mt-16" />
 
         {/* Skills */}
-        <SectionHeader
-          id="skills"
-          className="mt-[100px] w-[161px] lg:mt-[120px] lg:w-[404px]"
-        >
-          SKILLS
-        </SectionHeader>
+        <div id="skills" className="scroll-mt-24 pt-20">
+          <SectionHeader className="max-w-[500px]">Skills</SectionHeader>
 
-        <div className="mt-[47px] w-full max-w-[1004px] lg:mt-[79px]">
+          <div className="mt-12">
           {skillGroups.map((group, gi) => (
-            <div key={group.title} className={gi === 0 ? "" : "mt-[72px] lg:mt-[100px]"}>
-              <h3 className="font-montserrat text-[18px] font-bold tracking-[3px] text-ink lg:pl-[67px] lg:text-[25px] lg:tracking-[5px]">
-                {group.title}
-              </h3>
-              <ul className="mt-[32px] grid grid-cols-2 gap-x-4 gap-y-[28px] sm:grid-cols-3 lg:mt-[48px] lg:grid-cols-4 lg:gap-y-[48px]">
+            <div key={group.title} className={gi === 0 ? "border-t border-[#E5E5E5]" : "mt-10 border-t border-[#E5E5E5]"}>
+              <div className="grid gap-6 py-8 lg:grid-cols-[240px_1fr]">
+                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#777777]">{group.title}</h3>
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                 {group.items.map((skill) => (
-                  <li key={skill.label} className="flex flex-col items-center">
-                    <div aria-hidden="true" className="flex h-[72px] w-[92px] items-center justify-center border border-sage bg-sage/30 font-montserrat text-[17px] font-bold text-plum">
+                  <li key={skill.label} className="flex min-h-20 flex-col justify-between rounded-[10px] border border-[#E5E5E5] bg-[#F3F3F3] p-4 transition-colors duration-200 hover:border-[#FF6B00]">
+                    <span aria-hidden="true" className="font-mono text-[10px] font-bold text-[#FF6B00]">
                       {skill.glyph}
-                    </div>
-                    <span className="mt-[12px] text-center font-montserrat text-[12px] font-semibold tracking-[.5px] text-ink lg:text-[16px] lg:tracking-[1px]">
+                    </span>
+                    <span className="mt-4 font-montserrat text-[12px] font-bold text-[#0A0A0A]">
                       {skill.label}
                     </span>
                   </li>
                 ))}
-              </ul>
+                </ul>
+              </div>
             </div>
           ))}
+          </div>
         </div>
       </div>
     </section>
